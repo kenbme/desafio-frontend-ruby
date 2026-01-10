@@ -3,7 +3,7 @@ require "json"
 
 class DesafioController < ApplicationController
   def index
-    @task = Task.new({title: "Usuário não sincronizado"})
+    @task = Task.new({ title: "Usuário não sincronizado" })
   end
 
   def sync_user
