@@ -1,0 +1,12 @@
+<li class="grid grid-cols-3 gap-6">
+  <span class="text-gray-500">
+    <%= @label %>
+  </span>
+
+  <span
+    class="col-span-2 text-gray-900"
+    <%= "data-task-target=#{@data_target}" %>
+  >
+    <%= @value.presence || "-" %>
+  </span>
+</li>

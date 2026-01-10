@@ -1,0 +1,59 @@
+<div
+  data-controller="task"
+  class="max-w-4xl mx-auto bg-white border border-gray-200 rounded-xl p-10 space-y-8"
+>
+  <div class="flex items-start justify-between gap-8">
+    <div>
+      <h1 class="text-2xl font-semibold text-gray-900">
+        Detalhes da Task
+      </h1>
+      <p class="text-sm text-gray-500">
+        Dados sincronizados externamente (sem reload)
+      </p>
+    </div>
+
+    <div>
+      <button
+        type="button"
+        data-action="click->task#syncUser"
+        class="inline-flex items-center px-4 py-2 text-sm font-medium text-blue-700 bg-blue-50 rounded-lg hover:bg-blue-100"
+      >
+        Sincronizar usuário
+      </button>
+    </div>
+  </div>
+
+  <hr class="border-gray-200">
+
+  <ul class="space-y-6 text-base">
+    <%= render TaskCardFieldComponent.new(
+      label: "Título",
+      value: @task&.title,
+      data_target: "title"
+    ) %>
+
+    <%= render TaskCardFieldComponent.new(
+      label: "Concluída",
+      value: @task&.completed,
+      data_target: "completed"
+    ) %>
+
+    <%= render TaskCardFieldComponent.new(
+      label: "Usuário Externo",
+      value: @task&.external_user_name,
+      data_target: "externalUserName"
+    ) %>
+
+    <%= render TaskCardFieldComponent.new(
+      label: "Empresa Externa",
+      value: @task&.external_company,
+      data_target: "externalCompany"
+    ) %>
+
+    <%= render TaskCardFieldComponent.new(
+      label: "Cidade Externa",
+      value: @task&.external_city,
+      data_target: "externalCity"
+    ) %>
+  </ul>
+</div>
